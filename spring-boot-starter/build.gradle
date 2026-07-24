@@ -1,0 +1,25 @@
+// Mirrors spring-boot-starter/pom.xml: Spring Boot 3 auto-configuration for the core library.
+plugins {
+    id 'java-library'
+    id 'io.spring.dependency-management'
+}
+
+dependencyManagement {
+    imports {
+        mavenBom "org.springframework.boot:spring-boot-dependencies:3.3.5"
+    }
+}
+
+dependencies {
+    api project(':core')
+    implementation 'org.springframework.boot:spring-boot-autoconfigure'
+    implementation 'org.springframework.boot:spring-boot-starter-aop'
+    implementation 'com.fasterxml.jackson.core:jackson-databind'
+    annotationProcessor 'org.springframework.boot:spring-boot-configuration-processor'
+
+    // Needed only to compile the optional @ConditionalOnClass servlet filter
+    // (TraceContextCleanupFilter). compileOnly so servlet/web isn't forced onto
+    // non-web consumers — it activates only when the app already has spring-web.
+    compileOnly 'org.springframework:spring-web'
+    compileOnly 'jakarta.servlet:jakarta.servlet-api'
+}

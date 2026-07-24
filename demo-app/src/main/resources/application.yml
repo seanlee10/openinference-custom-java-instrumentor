@@ -1,0 +1,25 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: openinference-demo
+
+openai:
+  # From the OPENAI_API_KEY env var (see .env.example / run-demo.sh). Empty default
+  # so the app still starts without it — the call then fails fast at request time.
+  api-key: ${OPENAI_API_KEY:}
+  model: gpt-4o-mini
+  base-url: https://api.openai.com/v1
+  temperature: 0.2
+
+arize:
+  enabled: true
+  # All values come from .env (sourced by run-demo.sh) — nothing hardcoded here.
+  space-id: ${ARIZE_SPACE_ID}
+  api-key: ${ARIZE_API_KEY}
+  project-name: demo
+  endpoint: ${ARIZE_ENDPOINT:https://otlp.arize.com/v1}
+  default-attributes:
+    "[metadata.environment]": local
+    "[metadata.service]": openinference-demo

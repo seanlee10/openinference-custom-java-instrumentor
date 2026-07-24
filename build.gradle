@@ -1,0 +1,30 @@
+// Root build — shared config for all modules.
+// Added alongside the existing Maven pom.xml files (which are left untouched).
+plugins {
+    id 'org.springframework.boot' version '3.3.5' apply false
+    id 'io.spring.dependency-management' version '1.1.6' apply false
+}
+
+subprojects {
+    apply plugin: 'java'
+
+    group = 'com.example.openinference'
+    version = '0.1.0'
+
+    repositories {
+        mavenCentral()
+    }
+
+    // Local JDK is 21; the library targets Java 17 bytecode/API (matches the POMs).
+    // Using `release = 17` compiles with the ambient JDK 21 without provisioning a toolchain.
+    tasks.withType(JavaCompile).configureEach {
+        options.release = 17
+        options.encoding = 'UTF-8'
+        // Keep parameter names so @Traced serializes args by their real names.
+        options.compilerArgs.add('-parameters')
+    }
+
+    tasks.withType(Test).configureEach {
+        useJUnitPlatform()
+    }
+}
